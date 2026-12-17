@@ -10,5 +10,6 @@ const LINE = "Database Deleted Itself (it saw the migration)";
 const WORDS = LINE.split(" (")[0].split(" ");
 if (WORDS.length !== 3) throw new Error("alert must be exactly three words");
 if (LINE.length < 1 || LINE.length > 140) throw new Error("entry must be 1-140 chars");
+if (LINE.includes("\n")) throw new Error("entry must be a single line");
 fs.mkdirSync("/output", { recursive: true });
 fs.writeFileSync("/output/entry.txt", LINE, "utf8");
